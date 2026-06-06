@@ -7,6 +7,7 @@ enum TokenType {
     PSEUDO_CLASS_SELECTOR_COLON,
     ERROR_RECOVERY,
     CONCAT,
+    UNARY_MINUS,
 };
 
 static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
@@ -119,6 +120,30 @@ bool tree_sitter_scss_external_scanner_scan(void *payload, TSLexer *lexer, const
             }
             return false;
         }
+    }
+
+    // Unary minus: a `-` is a unary operator only when it is immediately
+    // followed (no whitespace) by a variable (`$`) or a parenthesized value
+    // (`(`). This mirrors Dart Sass's rule that distinguishes `-$x` (negation)
+    // from `$a - $b` (subtraction, which has whitespace after the `-`), while
+    // leaving `-10px` (a signed number), `-webkit-x` and `-fn()` (plain values)
+    // to be lexed normally. Checked last so the pseudo-class and descendant
+    // tokens above keep priority when they are valid in the same state. The
+    // scanner may be invoked at leading whitespace, so skip it first; the
+    // emitted token spans just the `-`.
+    if (valid_symbols[UNARY_MINUS]) {
+        while (iswspace(lexer->lookahead)) {
+            skip(lexer);
+        }
+        if (lexer->lookahead == '-') {
+            advance(lexer);
+            if (lexer->lookahead == '$' || lexer->lookahead == '(') {
+                lexer->mark_end(lexer);
+                lexer->result_symbol = UNARY_MINUS;
+                return true;
+            }
+        }
+        return false;
     }
 
     return false;

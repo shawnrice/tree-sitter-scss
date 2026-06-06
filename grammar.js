@@ -14,6 +14,7 @@ module.exports = grammar(CSS, {
 
   externals: ($, original) => original.concat([
     $._concat,
+    $._unary_minus,
   ]),
 
   conflicts: ($, original) => original.concat([
@@ -127,7 +128,17 @@ module.exports = grammar(CSS, {
         $.list_value,
         $.map_value,
       )),
+      $.unary_expression,
       $.variable,
+    ),
+
+    // Unary negation, e.g. `-$x` or `-(1 + 2)`. The leading `-` is the external
+    // `_unary_minus` token, which the scanner only produces when the `-` is
+    // immediately followed by `$` or `(` — so `$a - $b` stays binary
+    // subtraction and `-10px` / `-webkit-x` / `-fn()` are unaffected.
+    unary_expression: $ => seq(
+      $._unary_minus,
+      choice($.variable, $.parenthesized_value),
     ),
 
     use_statement: $ => seq(

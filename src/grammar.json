@@ -2044,6 +2044,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "unary_expression"
+        },
+        {
+          "type": "SYMBOL",
           "name": "variable"
         }
       ]
@@ -2718,6 +2722,28 @@
     "global": {
       "type": "STRING",
       "value": "!global"
+    },
+    "unary_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_unary_minus"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "variable"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "parenthesized_value"
+            }
+          ]
+        }
+      ]
     },
     "use_statement": {
       "type": "SEQ",
@@ -3983,6 +4009,10 @@
     {
       "type": "SYMBOL",
       "name": "_concat"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_unary_minus"
     }
   ],
   "inline": [

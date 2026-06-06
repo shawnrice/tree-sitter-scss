@@ -204,3 +204,71 @@ Mixed declarations and nested rules
       (declaration
         (property_name)
         (integer_value)))))
+
+==================================
+Unary minus on a variable
+==================================
+
+.a {
+  margin: -$x;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (unary_expression
+          (variable))))))
+
+====================================
+Unary minus on a parenthesized value
+====================================
+
+.a {
+  width: -($gap + 1px);
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (unary_expression
+          (parenthesized_value
+            (binary_expression
+              (variable)
+              (integer_value
+                (unit)))))))))
+
+==================================
+Subtraction is binary, not unary
+==================================
+
+.a {
+  width: $full - $gap;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (binary_expression
+          (variable)
+          (variable))))))
