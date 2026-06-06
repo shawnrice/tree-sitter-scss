@@ -318,3 +318,25 @@ Modulo operator
         (binary_expression
           (variable)
           (variable))))))
+
+==================================
+Modulo without surrounding spaces
+==================================
+
+.a {
+  width: $a%$b;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (binary_expression
+          (variable)
+          (variable))))))

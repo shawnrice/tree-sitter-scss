@@ -2373,8 +2373,12 @@
     "unit": {
       "type": "IMMEDIATE_TOKEN",
       "content": {
-        "type": "PATTERN",
-        "value": "[a-zA-Z%]+"
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[a-zA-Z%]+"
+        }
       }
     },
     "grid_value": {
@@ -2474,6 +2478,10 @@
               {
                 "type": "SYMBOL",
                 "name": "_modulo"
+              },
+              {
+                "type": "STRING",
+                "value": "%"
               },
               {
                 "type": "STRING",

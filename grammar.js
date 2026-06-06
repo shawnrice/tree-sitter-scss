@@ -300,9 +300,12 @@ module.exports = grammar(CSS, {
 
     binary_expression: $ => prec.left(seq(
       $._value,
-      // `_modulo` is the external `%` operator token (the scanner only produces
-      // it when the `%` is whitespace-separated, so the `50%` unit is unaffected).
-      choice('+', '-', '*', '/', $._modulo, '==', '<', '>', '!=', '<=', '>=', 'and', 'or'),
+      // Two ways to spell modulo, matching Dart Sass (a `%` is the operator
+      // unless it's a number's unit): the external `_modulo` token covers the
+      // whitespace-separated form (`$a % $b`, `10px % 3`), and the plain `%`
+      // covers the glued form after a non-number (`$a%$b`). The percent unit
+      // (`50%`) is protected by giving `unit` higher token precedence below.
+      choice('+', '-', '*', '/', $._modulo, '%', '==', '<', '>', '!=', '<=', '>=', 'and', 'or'),
       $._value,
     )),
 
@@ -366,6 +369,11 @@ module.exports = grammar(CSS, {
     // `-my-mod.$gap`. The namespace is a full CSS identifier (may start with a
     // dash and contain dashes), matching how Dart Sass parses `-ns.$x` as access
     // on the `-ns` namespace rather than a unary minus.
+    // Override CSS's `unit` to give it higher token precedence than the plain
+    // `%` modulo operator, so a `%` directly after a number lexes as the percent
+    // unit (`50%`) while a `%` elsewhere is modulo.
+    unit: _ => token.immediate(prec(1, /[a-zA-Z%]+/)),
+
     variable: _ => /(-?[a-zA-Z_][a-zA-Z0-9_-]*\.)?\$[a-zA-Z_-][a-zA-Z0-9_-]*/,
 
     // Override the CSS `plain_value` token so it no longer greedily absorbs a
