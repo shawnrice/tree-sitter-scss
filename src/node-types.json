@@ -129,6 +129,10 @@
             "named": true
           },
           {
+            "type": "map_value",
+            "named": true
+          },
+          {
             "type": "nesting_selector",
             "named": true
           },
@@ -150,6 +154,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "default",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -229,6 +243,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "namespace_selector",
           "named": true
         },
@@ -288,6 +306,14 @@
       "required": true,
       "types": [
         {
+          "type": "adjacent_sibling_selector",
+          "named": true
+        },
+        {
+          "type": "attribute_selector",
+          "named": true
+        },
+        {
           "type": "binary_expression",
           "named": true
         },
@@ -300,7 +326,19 @@
           "named": true
         },
         {
+          "type": "child_selector",
+          "named": true
+        },
+        {
+          "type": "class_selector",
+          "named": true
+        },
+        {
           "type": "color_value",
+          "named": true
+        },
+        {
+          "type": "descendant_selector",
           "named": true
         },
         {
@@ -309,6 +347,10 @@
         },
         {
           "type": "grid_value",
+          "named": true
+        },
+        {
+          "type": "id_selector",
           "named": true
         },
         {
@@ -332,6 +374,14 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
+          "type": "namespace_selector",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
@@ -340,11 +390,35 @@
           "named": true
         },
         {
+          "type": "placeholder",
+          "named": true
+        },
+        {
           "type": "plain_value",
           "named": true
         },
         {
+          "type": "pseudo_class_selector",
+          "named": true
+        },
+        {
+          "type": "pseudo_element_selector",
+          "named": true
+        },
+        {
+          "type": "sibling_selector",
+          "named": true
+        },
+        {
           "type": "string_value",
+          "named": true
+        },
+        {
+          "type": "tag_name",
+          "named": true
+        },
+        {
+          "type": "universal_selector",
           "named": true
         },
         {
@@ -549,6 +623,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "namespace_selector",
           "named": true
         },
@@ -645,6 +723,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -880,6 +962,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
@@ -1073,6 +1159,21 @@
     "fields": {}
   },
   {
+    "type": "configuration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "argument",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "debug_statement",
     "named": true,
     "fields": {},
@@ -1121,6 +1222,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
@@ -1156,6 +1261,10 @@
           "named": true
         },
         {
+          "type": "block",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -1164,7 +1273,15 @@
           "named": true
         },
         {
+          "type": "default",
+          "named": true
+        },
+        {
           "type": "float_value",
+          "named": true
+        },
+        {
+          "type": "global",
           "named": true
         },
         {
@@ -1189,6 +1306,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -1363,6 +1484,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
@@ -1449,6 +1574,10 @@
             "named": true
           },
           {
+            "type": "map_value",
+            "named": true
+          },
+          {
             "type": "nesting_selector",
             "named": true
           },
@@ -1531,6 +1660,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
@@ -1606,11 +1739,23 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
         {
+          "type": "optional",
+          "named": true
+        },
+        {
           "type": "parenthesized_value",
+          "named": true
+        },
+        {
+          "type": "placeholder",
           "named": true
         },
         {
@@ -1678,6 +1823,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -1767,6 +1916,10 @@
             "named": true
           },
           {
+            "type": "map_value",
+            "named": true
+          },
+          {
             "type": "nesting_selector",
             "named": true
           },
@@ -1833,6 +1986,10 @@
             "named": true
           },
           {
+            "type": "map_value",
+            "named": true
+          },
+          {
             "type": "nesting_selector",
             "named": true
           },
@@ -1891,6 +2048,10 @@
           "named": true
         },
         {
+          "type": "configuration",
+          "named": true
+        },
+        {
           "type": "float_value",
           "named": true
         },
@@ -1916,6 +2077,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -2022,6 +2187,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -2171,6 +2340,10 @@
             "named": true
           },
           {
+            "type": "map_value",
+            "named": true
+          },
+          {
             "type": "nesting_selector",
             "named": true
           },
@@ -2270,6 +2443,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -2391,6 +2568,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -2530,6 +2711,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
@@ -2547,6 +2732,131 @@
         },
         {
           "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "map_entry",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "color_value",
+            "named": true
+          },
+          {
+            "type": "float_value",
+            "named": true
+          },
+          {
+            "type": "integer_value",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "plain_value",
+            "named": true
+          },
+          {
+            "type": "string_value",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "color_value",
+            "named": true
+          },
+          {
+            "type": "float_value",
+            "named": true
+          },
+          {
+            "type": "grid_value",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "important",
+            "named": true
+          },
+          {
+            "type": "integer_value",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "list_value",
+            "named": true
+          },
+          {
+            "type": "map_value",
+            "named": true
+          },
+          {
+            "type": "nesting_selector",
+            "named": true
+          },
+          {
+            "type": "parenthesized_value",
+            "named": true
+          },
+          {
+            "type": "plain_value",
+            "named": true
+          },
+          {
+            "type": "string_value",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "map_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "map_entry",
           "named": true
         }
       ]
@@ -2768,6 +3078,10 @@
             "named": true
           },
           {
+            "type": "map_value",
+            "named": true
+          },
+          {
             "type": "nesting_selector",
             "named": true
           },
@@ -2904,6 +3218,10 @@
           "named": true
         },
         {
+          "type": "map_value",
+          "named": true
+        },
+        {
           "type": "nesting_selector",
           "named": true
         },
@@ -2991,6 +3309,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -3235,6 +3557,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -3500,6 +3826,7 @@
   {
     "type": "stylesheet",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -3735,6 +4062,10 @@
           "named": true
         },
         {
+          "type": "configuration",
+          "named": true
+        },
+        {
           "type": "float_value",
           "named": true
         },
@@ -3760,6 +4091,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -3831,6 +4166,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -3906,6 +4245,10 @@
         },
         {
           "type": "list_value",
+          "named": true
+        },
+        {
+          "type": "map_value",
           "named": true
         },
         {
@@ -4136,11 +4479,20 @@
     "named": false
   },
   {
+    "type": "as",
+    "named": false
+  },
+  {
     "type": "at_keyword",
     "named": true
   },
   {
     "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "default",
     "named": true
   },
   {
@@ -4154,6 +4506,14 @@
   {
     "type": "function_name",
     "named": true
+  },
+  {
+    "type": "global",
+    "named": true
+  },
+  {
+    "type": "hide",
+    "named": false
   },
   {
     "type": "id_name",
@@ -4177,7 +4537,8 @@
   },
   {
     "type": "js_comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "keyframes_name",
@@ -4204,6 +4565,10 @@
     "named": false
   },
   {
+    "type": "optional",
+    "named": true
+  },
+  {
     "type": "or",
     "named": false
   },
@@ -4213,6 +4578,10 @@
   },
   {
     "type": "selector",
+    "named": false
+  },
+  {
+    "type": "show",
     "named": false
   },
   {
@@ -4230,6 +4599,10 @@
   {
     "type": "variable",
     "named": true
+  },
+  {
+    "type": "with",
+    "named": false
   },
   {
     "type": "{",

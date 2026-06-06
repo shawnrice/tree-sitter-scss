@@ -776,3 +776,122 @@ Logging statements
         (string_value))
       (error_statement
         (string_value)))))
+
+==================================
+Use with namespace alias
+==================================
+
+@use "variables" as v;
+
+---
+
+(stylesheet
+  (use_statement
+    (string_value)
+    (identifier)))
+
+==================================
+Use with configuration
+==================================
+
+@use "library" with ($primary: blue, $radius: 4px);
+
+---
+
+(stylesheet
+  (use_statement
+    (string_value)
+    (configuration
+      (argument
+        name: (variable)
+        value: (plain_value))
+      (argument
+        name: (variable)
+        value: (integer_value
+          (unit))))))
+
+==================================
+Forward with show
+==================================
+
+@forward "src/list" show list-reset, $border;
+
+---
+
+(stylesheet
+  (forward_statement
+    (string_value)
+    (identifier)
+    (variable)))
+
+==================================
+Extend a placeholder
+==================================
+
+%base {
+  color: red;
+}
+
+.a {
+  @extend %base;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (placeholder
+        (identifier)))
+    (block
+      (declaration
+        (property_name)
+        (plain_value))))
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (extend_statement
+        (placeholder
+          (identifier))))))
+
+==================================
+Extend optional
+==================================
+
+.a {
+  @extend .b !optional;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (extend_statement
+        (class_selector
+          (class_name))
+        (optional)))))
+
+==================================
+At-root with selector
+==================================
+
+@at-root .a {
+  color: red;
+}
+
+---
+
+(stylesheet
+  (at_root_statement
+    (class_selector
+      (class_name))
+    (block
+      (declaration
+        (property_name)
+        (plain_value)))))

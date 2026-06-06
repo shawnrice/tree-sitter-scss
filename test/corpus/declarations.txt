@@ -491,12 +491,13 @@ Mixins with at-root
         (variable)))
     (block
       (at_root_statement
-        (interpolation
-          (call_expression
-            (function_name)
-            (arguments
-              (nesting_selector)
-              (variable))))
+        (tag_name
+          (interpolation
+            (call_expression
+              (function_name)
+              (arguments
+                (nesting_selector)
+                (variable)))))
         (block
           (at_rule
             (at_keyword)))))))
@@ -544,3 +545,146 @@ div {
       (declaration
         (property_name)
         (integer_value)))))
+
+==================================================
+Interpolation in declaration values
+==================================================
+
+a {
+  color: #{$primary};
+  --custom-prop: #{variables.$token};
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name))
+    (block
+      (declaration
+        (property_name)
+        (interpolation
+          (variable)))
+      (declaration
+        (property_name)
+        (interpolation
+          (plain_value))))))
+
+==================================================
+Interpolation mixed with other tokens in values
+==================================================
+
+a {
+  border: #{$width} solid variables.$color;
+  width: #{$x}px;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (tag_name))
+    (block
+      (declaration
+        (property_name)
+        (interpolation
+          (variable))
+        (plain_value)
+        (plain_value))
+      (declaration
+        (property_name)
+        (interpolation
+          (variable))
+        (identifier)))))
+
+==================================================
+Default and global variable flags
+==================================================
+
+$x: 1 !default;
+$y: 2 !global;
+
+---
+
+(stylesheet
+  (declaration
+    (property_name)
+    (integer_value)
+    (default))
+  (declaration
+    (property_name)
+    (integer_value)
+    (global)))
+
+==================================
+SCSS maps
+==================================
+
+$m: (primary: #333, secondary: #666);
+
+---
+
+(stylesheet
+  (declaration
+    (property_name)
+    (map_value
+      (map_entry
+        key: (plain_value)
+        value: (color_value))
+      (map_entry
+        key: (plain_value)
+        value: (color_value)))))
+
+==================================
+SCSS map with trailing comma
+==================================
+
+$m: (
+  a: 1,
+  b: 2,
+);
+
+---
+
+(stylesheet
+  (declaration
+    (property_name)
+    (map_value
+      (map_entry
+        key: (plain_value)
+        value: (integer_value))
+      (map_entry
+        key: (plain_value)
+        value: (integer_value)))))
+
+==================================
+Nested properties
+==================================
+
+.a {
+  font: {
+    weight: bold;
+    size: 1px;
+  }
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (block
+          (declaration
+            (property_name)
+            (plain_value))
+          (declaration
+            (property_name)
+            (integer_value
+              (unit))))))))

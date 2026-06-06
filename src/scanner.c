@@ -81,8 +81,36 @@ bool tree_sitter_scss_external_scanner_scan(void *payload, TSLexer *lexer, const
                 return false;
             }
             lexer->mark_end(lexer);
-            // We need a { to be a pseudo class selector, a ; indicates a property
+            // A `:` followed only by whitespace and then `{` opens a nested
+            // property block (`font: { size: 1px; }`), which is a declaration,
+            // not a pseudo class selector.
+            while (iswspace(lexer->lookahead)) {
+                advance(lexer);
+            }
+            if (lexer->lookahead == '{') {
+                return false;
+            }
+            // We need a { to be a pseudo class selector, a ; indicates a property.
+            // Interpolations (`#{...}`) contain braces too, so skip over them to
+            // avoid mistaking the interpolation's `{` for a selector block, e.g.
+            // `color: #{$x};` is a declaration, not a pseudo class selector.
             while (lexer->lookahead != ';' && lexer->lookahead != '}' && !lexer->eof(lexer)) {
+                if (lexer->lookahead == '#') {
+                    advance(lexer);
+                    if (lexer->lookahead == '{') {
+                        advance(lexer);
+                        unsigned depth = 1;
+                        while (depth > 0 && !lexer->eof(lexer)) {
+                            if (lexer->lookahead == '{') {
+                                depth++;
+                            } else if (lexer->lookahead == '}') {
+                                depth--;
+                            }
+                            advance(lexer);
+                        }
+                    }
+                    continue;
+                }
                 advance(lexer);
                 if (lexer->lookahead == '{') {
                     lexer->result_symbol = PSEUDO_CLASS_SELECTOR_COLON;

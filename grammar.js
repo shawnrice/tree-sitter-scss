@@ -16,6 +16,12 @@ module.exports = grammar(CSS, {
     $._concat,
   ]),
 
+  conflicts: ($, original) => original.concat([
+    // `(ident: value)` is ambiguous between an SCSS map entry and a CSS
+    // feature query (e.g. `@media (min-width: 1px)`); GLR + context resolves it.
+    [$.feature_query, $._map_entry],
+  ]),
+
   rules: {
     _top_level_item: ($, original) => choice(
       original,
@@ -83,11 +89,23 @@ module.exports = grammar(CSS, {
         $.property_name,
       ),
       ':',
-      $._value,
-      repeat(seq(optional(','), $._value)),
-      optional($.important),
-      ';',
+      choice(
+        seq(
+          $._value,
+          repeat(seq(optional(','), $._value)),
+          // `!important` (from CSS) plus the SCSS-only `!default` / `!global`
+          // flags, e.g. `$x: 1 !default;` or `$x: 1 !global;`.
+          optional(choice($.important, $.default, $.global)),
+          ';',
+        ),
+        // Nested properties, e.g. `font: { weight: bold; size: 1px; }`.
+        $.block,
+      ),
     ),
+
+    default: _ => '!default',
+
+    global: _ => '!global',
 
     // Media queries
 
@@ -104,13 +122,42 @@ module.exports = grammar(CSS, {
         $.nesting_selector,
         $._concatenated_identifier,
         $.list_value,
+        $.map_value,
       )),
       $.variable,
     ),
 
-    use_statement: $ => seq('@use', $._value, ';'),
+    use_statement: $ => seq(
+      '@use',
+      $._value,
+      optional(seq('as', choice('*', $.identifier))),
+      optional(seq('with', $.configuration)),
+      ';',
+    ),
 
-    forward_statement: $ => seq('@forward', $._value, ';'),
+    forward_statement: $ => seq(
+      '@forward',
+      $._value,
+      optional(seq('as', alias(token(seq(/[a-zA-Z_][a-zA-Z0-9_-]*/, '*')), $.identifier))),
+      optional(seq(choice('show', 'hide'), sep1(',', choice($.identifier, $.variable)))),
+      optional(seq('with', $.configuration)),
+      ';',
+    ),
+
+    // The `with (...)` configuration map shared by `@use` and `@forward`.
+    configuration: $ => seq(
+      '(',
+      sep1(',', alias($._configuration_entry, $.argument)),
+      optional(','),
+      ')',
+    ),
+
+    _configuration_entry: $ => seq(
+      field('name', $.variable),
+      ':',
+      field('value', $._value),
+      optional($.default),
+    ),
 
     mixin_statement: $ => seq(
       '@mixin',
@@ -156,7 +203,12 @@ module.exports = grammar(CSS, {
 
     return_statement: $ => seq('@return', $._value, ';'),
 
-    extend_statement: $ => seq('@extend', choice($._value, $.class_selector), ';'),
+    extend_statement: $ => seq(
+      '@extend',
+      choice($._value, $.class_selector, $.placeholder),
+      optional(alias('!optional', $.optional)),
+      ';',
+    ),
 
     error_statement: $ => seq('@error', $._value, ';'),
 
@@ -164,7 +216,11 @@ module.exports = grammar(CSS, {
 
     debug_statement: $ => seq('@debug', $._value, ';'),
 
-    at_root_statement: $ => seq('@at-root', $._value, $.block),
+    at_root_statement: $ => seq(
+      '@at-root',
+      optional(choice($._selector, $._value)),
+      $.block,
+    ),
 
     if_statement: $ => seq(
       '@if',
@@ -218,7 +274,33 @@ module.exports = grammar(CSS, {
     list_value: $ => seq(
       '(',
       sep2(',', $._value),
+      optional(','),
       ')',
+    ),
+
+    // SCSS map, e.g. `(primary: #333, secondary: #666)`. Distinguished from a
+    // parenthesized list by the `:` separating each key from its value.
+    map_value: $ => seq(
+      '(',
+      sep1(',', alias($._map_entry, $.map_entry)),
+      optional(','),
+      ')',
+    ),
+
+    _map_entry: $ => seq(
+      // The key is restricted to tokens that don't absorb the `:` separator
+      // (unlike `plain_value`, whose token greedily includes a trailing colon).
+      field('key', choice(
+        alias($.identifier, $.plain_value),
+        $.string_value,
+        $.integer_value,
+        $.float_value,
+        $.color_value,
+        $.variable,
+        $.interpolation,
+      )),
+      ':',
+      field('value', $._value),
     ),
 
     interpolation: $ => seq('#{', $._value, '}'),
@@ -243,6 +325,23 @@ module.exports = grammar(CSS, {
     ),
 
     variable: _ => /([a-zA-Z_]+\.)?\$[a-zA-Z-_][a-zA-Z0-9-_]*/,
+
+    // Override the CSS `plain_value` token so it no longer greedily absorbs a
+    // trailing `:`. Without this, an SCSS map key like `a` in `(a: 1)` would be
+    // lexed as `a:`, eating the separator. We still permit `:/` so that URLs
+    // such as `http://example.com` continue to tokenize as a single value.
+    plain_value: _ => token(seq(
+      repeat(choice(
+        /[-_]/,
+        /\/[^\*\s,;!{}()\[\]]/, // Slash not followed by a '*' (which would be a comment)
+      )),
+      /[a-zA-Z]/,
+      repeat(choice(
+        /[^/\s,;:!{}()\[\]]/, // Not a slash, colon, or delimiter character
+        /:\//, // ...but a `:` is allowed when it starts a `://` (URLs)
+        /\/[^\*\s,;!{}()\[\]]/, // Slash not followed by a '*' (which would be a comment)
+      )),
+    )),
   },
 });
 
