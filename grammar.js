@@ -129,6 +129,7 @@ module.exports = grammar(CSS, {
         $.map_value,
       )),
       $.unary_expression,
+      $.unary_not_expression,
       $.variable,
     ),
 
@@ -139,6 +140,15 @@ module.exports = grammar(CSS, {
     unary_expression: $ => seq(
       $._unary_minus,
       choice($.variable, $.parenthesized_value),
+    ),
+
+    // SCSS allows several comma-separated imports in one `@import`, each with
+    // optional trailing media queries (e.g. `@import "a", "b";` or
+    // `@import url("x.css") print;`).
+    import_statement: $ => seq(
+      '@import',
+      sep1(',', seq($._value, repeat($._query))),
+      ';',
     ),
 
     use_statement: $ => seq(
@@ -184,6 +194,8 @@ module.exports = grammar(CSS, {
       '@include',
       $.identifier,
       optional(alias($._include_arguments, $.arguments)),
+      // `using (...)` binds the parameters of the mixin's `@content` block.
+      optional(seq('using', $.parameters)),
       choice($.block, ';'),
     ),
 
@@ -196,6 +208,8 @@ module.exports = grammar(CSS, {
     _include_argument: $ => seq(
       optional(seq(field('name', $.variable), ':')),
       field('value', $._value),
+      // Spread a list/map into positional/keyword args, e.g. `@include m($v...)`.
+      optional('...'),
     ),
 
     function_statement: $ => seq(
@@ -209,9 +223,10 @@ module.exports = grammar(CSS, {
 
     parameter: $ => seq(
       $.variable,
-      optional(seq(
-        ':',
-        field('default', $._value),
+      optional(choice(
+        seq(':', field('default', $._value)),
+        // Variadic / rest parameter, e.g. `@mixin m($args...)`.
+        '...',
       )),
     ),
 
@@ -258,7 +273,9 @@ module.exports = grammar(CSS, {
       optional(seq(field('key', $.variable), ',')),
       field('value', $.variable),
       'in',
-      $._value,
+      // The iterable may be a bare space- or comma-separated list, e.g.
+      // `@each $i in 1 2 3` or `@each $c in red, green`.
+      seq($._value, repeat(seq(optional(','), $._value))),
       $.block,
     ),
 
@@ -267,7 +284,8 @@ module.exports = grammar(CSS, {
       $.variable,
       'from',
       field('from', $._value),
-      'through',
+      // `through` is inclusive, `to` is exclusive of the upper bound.
+      choice('through', 'to'),
       field('through', $._value),
       $.block,
     ),
@@ -281,9 +299,12 @@ module.exports = grammar(CSS, {
 
     binary_expression: $ => prec.left(seq(
       $._value,
-      choice('+', '-', '*', '/', '==', '<', '>', '!=', '<=', '>='),
+      choice('+', '-', '*', '/', '==', '<', '>', '!=', '<=', '>=', 'and', 'or'),
       $._value,
     )),
+
+    // The boolean `not` operator, e.g. `@if not $disabled`.
+    unary_not_expression: $ => prec.right(seq('not', $._value)),
 
     list_value: $ => seq(
       '(',

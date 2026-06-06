@@ -272,3 +272,27 @@ Subtraction is binary, not unary
         (binary_expression
           (variable)
           (variable))))))
+
+==================================
+Logical operators
+==================================
+
+@if $a and $b or not $c {
+  width: 1px;
+}
+
+---
+
+(stylesheet
+  (if_statement
+    condition: (binary_expression
+      (binary_expression
+        (variable)
+        (variable))
+      (unary_not_expression
+        (variable)))
+    (block
+      (declaration
+        (property_name)
+        (integer_value
+          (unit))))))

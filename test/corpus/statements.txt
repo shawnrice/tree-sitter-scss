@@ -917,3 +917,164 @@ At-root with selector
       (declaration
         (property_name)
         (plain_value)))))
+
+==================================
+For statement with exclusive bound
+==================================
+
+@for $i from 1 to 3 {
+  .x { width: $i; }
+}
+
+---
+
+(stylesheet
+  (for_statement
+    (variable)
+    from: (integer_value)
+    through: (integer_value)
+    (block
+      (rule_set
+        (selectors
+          (class_selector
+            (class_name)))
+        (block
+          (declaration
+            (property_name)
+            (variable)))))))
+
+==================================
+Each over a space-separated list
+==================================
+
+@each $i in 1 2 3 {
+  .x-#{$i} { width: $i; }
+}
+
+---
+
+(stylesheet
+  (each_statement
+    value: (variable)
+    (integer_value)
+    (integer_value)
+    (integer_value)
+    (block
+      (rule_set
+        (selectors
+          (class_selector
+            (class_name
+              (identifier)
+              (interpolation
+                (variable)))))
+        (block
+          (declaration
+            (property_name)
+            (variable)))))))
+
+==================================
+Multiple imports
+==================================
+
+@import "a", "b";
+
+---
+
+(stylesheet
+  (import_statement
+    (string_value
+      (string_content))
+    (string_value
+      (string_content))))
+
+==================================
+Variadic mixin parameter
+==================================
+
+@mixin m($a...) {
+  width: 1px;
+}
+
+---
+
+(stylesheet
+  (mixin_statement
+    name: (identifier)
+    (parameters
+      (parameter
+        (variable)))
+    (block
+      (declaration
+        (property_name)
+        (integer_value
+          (unit))))))
+
+==================================
+Spread include argument
+==================================
+
+.a {
+  @include m($values...);
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (include_statement
+        (identifier)
+        (arguments
+          (argument
+            value: (variable)))))))
+
+==================================
+Include with using clause
+==================================
+
+.a {
+  @include m using ($c) {
+    color: $c;
+  }
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (include_statement
+        (identifier)
+        (parameters
+          (parameter
+            (variable)))
+        (block
+          (declaration
+            (property_name)
+            (variable)))))))
+
+==================================
+Variadic function parameter
+==================================
+
+@function f($a...) {
+  @return $a;
+}
+
+---
+
+(stylesheet
+  (function_statement
+    name: (identifier)
+    (parameters
+      (parameter
+        (variable)))
+    (block
+      (return_statement
+        (variable)))))
