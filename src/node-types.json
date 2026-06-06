@@ -871,6 +871,10 @@
           "named": true
         },
         {
+          "type": "container_statement",
+          "named": true
+        },
+        {
           "type": "debug_statement",
           "named": true
         },
@@ -1239,6 +1243,57 @@
       "types": [
         {
           "type": "argument",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "container_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "binary_query",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "feature_query",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "keyword_query",
+          "named": true
+        },
+        {
+          "type": "parenthesized_query",
+          "named": true
+        },
+        {
+          "type": "range_query",
+          "named": true
+        },
+        {
+          "type": "selector_query",
+          "named": true
+        },
+        {
+          "type": "unary_query",
           "named": true
         }
       ]
@@ -2815,11 +2870,19 @@
           "named": true
         },
         {
+          "type": "float_value",
+          "named": true
+        },
+        {
           "type": "from",
           "named": true
         },
         {
           "type": "integer_value",
+          "named": true
+        },
+        {
+          "type": "interpolation",
           "named": true
         },
         {
@@ -4282,6 +4345,10 @@
           "named": true
         },
         {
+          "type": "container_statement",
+          "named": true
+        },
+        {
           "type": "debug_statement",
           "named": true
         },
@@ -4968,6 +5035,10 @@
   },
   {
     "type": "@charset",
+    "named": false
+  },
+  {
+    "type": "@container",
     "named": false
   },
   {

@@ -38,6 +38,7 @@ module.exports = grammar(CSS, {
     _top_level_item: ($, original) => choice(
       original,
       ';',
+      $.container_statement,
       $.postcss_statement,
       $.use_statement,
       $.forward_statement,
@@ -60,6 +61,7 @@ module.exports = grammar(CSS, {
       original,
       // A stray `;` (empty statement), e.g. after a `}`.
       ';',
+      $.container_statement,
       $.mixin_statement,
       $.include_statement,
       $.function_statement,
@@ -150,6 +152,23 @@ module.exports = grammar(CSS, {
     // Allow a trailing comma in a selector list (`.a, .b, { ... }`), which
     // Dart Sass accepts but the base grammar does not.
     selectors: $ => seq(sep1(',', $._selector), optional(',')),
+
+    // Allow fractional (`50.001%`) and interpolated keyframe selectors, which
+    // the base grammar (integer-only) rejects.
+    keyframe_block: $ => seq(
+      sep1(',', choice($.from, $.to, $.integer_value, $.float_value, $.interpolation)),
+      $.block,
+    ),
+
+    // A `@container` query may be preceded by a container name, e.g.
+    // `@container sidebar (max-width: 420px)` (the base grammar only handles the
+    // anonymous form via a generic at-rule).
+    container_statement: $ => seq(
+      '@container',
+      optional($.identifier),
+      $._query,
+      $.block,
+    ),
 
     // Media queries
 
