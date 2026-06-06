@@ -340,3 +340,25 @@ Modulo without surrounding spaces
         (binary_expression
           (variable)
           (variable))))))
+
+==================================================
+Space-before minus is subtraction, not a list
+==================================================
+
+.a {
+  width: $a -$b;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (binary_expression
+          (variable)
+          (variable))))))

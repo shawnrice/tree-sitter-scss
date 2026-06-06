@@ -25,6 +25,10 @@ module.exports = grammar(CSS, {
     // Our nested-property declaration form (`ident: { ... }`) overlaps with the
     // base grammar's `_property_name`; GLR + context disambiguates.
     [$._property_name, $.declaration],
+    // `$a -$b`: after a value, the `_unary_minus` token is binary subtraction
+    // (preferred via `binary_expression`'s precedence) rather than a new
+    // `unary_expression` list element. At expression start only unary applies.
+    [$._value, $.unary_expression],
   ]),
 
   rules: {
@@ -298,14 +302,20 @@ module.exports = grammar(CSS, {
       $.arguments,
     ),
 
-    binary_expression: $ => prec.left(seq(
+    binary_expression: $ => prec.left(2, seq(
       $._value,
       // Two ways to spell modulo, matching Dart Sass (a `%` is the operator
       // unless it's a number's unit): the external `_modulo` token covers the
       // whitespace-separated form (`$a % $b`, `10px % 3`), and the plain `%`
       // covers the glued form after a non-number (`$a%$b`). The percent unit
       // (`50%`) is protected by giving `unit` higher token precedence below.
-      choice('+', '-', '*', '/', $._modulo, '%', '==', '<', '>', '!=', '<=', '>=', 'and', 'or'),
+      //
+      // `_unary_minus` also doubles as the subtraction operator here: when it
+      // follows a value (`$a -$b`) it is binary subtraction, matching Dart Sass,
+      // whereas at the start of an expression (`-$x`) only `unary_expression`
+      // applies. The conflict with `unary_expression` is resolved by this rule's
+      // higher precedence.
+      choice('+', '-', $._unary_minus, '*', '/', $._modulo, '%', '==', '<', '>', '!=', '<=', '>=', 'and', 'or'),
       $._value,
     )),
 
