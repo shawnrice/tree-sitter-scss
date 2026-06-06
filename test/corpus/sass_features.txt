@@ -362,3 +362,24 @@ Space-before minus is subtraction, not a list
         (binary_expression
           (variable)
           (variable))))))
+
+==================================================
+Unary minus with a space before its operand
+==================================================
+
+.a {
+  margin: - $x;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (unary_expression
+          (variable))))))

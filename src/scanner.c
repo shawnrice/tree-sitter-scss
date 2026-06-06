@@ -133,14 +133,19 @@ bool tree_sitter_scss_external_scanner_scan(void *payload, TSLexer *lexer, const
             skip(lexer);
             had_space = true;
         }
-        // Unary minus: a `-` immediately followed (no space) by a variable (`$`)
-        // or a parenthesized value (`(`), so `-$x` / `-(…)` are negation while
-        // `$a - $b` stays subtraction and `-10px` / `-webkit-x` / `-fn()` are
-        // lexed normally. The emitted token spans just the `-`.
+        // Unary/subtraction minus: a `-` whose operand is a variable (`$`) or a
+        // parenthesized value (`(`), optionally separated by whitespace (`- $x`).
+        // The grammar then decides: at the start of an expression it is unary
+        // negation (`-$x`), after a value it is subtraction (`$a -$b`). A `-`
+        // before a digit (`-10px`), identifier (`-webkit-x`, `-fn()`) etc. is
+        // left to be lexed normally. The emitted token spans just the `-`.
         if (valid_symbols[UNARY_MINUS] && lexer->lookahead == '-') {
             advance(lexer);
+            lexer->mark_end(lexer);
+            while (iswspace(lexer->lookahead)) {
+                skip(lexer);
+            }
             if (lexer->lookahead == '$' || lexer->lookahead == '(') {
-                lexer->mark_end(lexer);
                 lexer->result_symbol = UNARY_MINUS;
                 return true;
             }
