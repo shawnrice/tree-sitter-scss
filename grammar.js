@@ -362,7 +362,11 @@ module.exports = grammar(CSS, {
       ),
     ),
 
-    variable: _ => /([a-zA-Z_]+\.)?\$[a-zA-Z-_][a-zA-Z0-9-_]*/,
+    // A `$variable`, optionally namespaced by a module, e.g. `math.$pi` or
+    // `-my-mod.$gap`. The namespace is a full CSS identifier (may start with a
+    // dash and contain dashes), matching how Dart Sass parses `-ns.$x` as access
+    // on the `-ns` namespace rather than a unary minus.
+    variable: _ => /(-?[a-zA-Z_][a-zA-Z0-9_-]*\.)?\$[a-zA-Z_-][a-zA-Z0-9_-]*/,
 
     // Override the CSS `plain_value` token so it no longer greedily absorbs a
     // trailing `:`. Without this, an SCSS map key like `a` in `(a: 1)` would be
@@ -375,7 +379,7 @@ module.exports = grammar(CSS, {
       )),
       /[a-zA-Z]/,
       repeat(choice(
-        /[^/\s,;:!{}()\[\]]/, // Not a slash, colon, or delimiter character
+        /[^/\s,;:$!{}()\[\]]/, // Not a slash, colon, `$`, or delimiter character
         /:\//, // ...but a `:` is allowed when it starts a `://` (URLs)
         /\/[^\*\s,;!{}()\[\]]/, // Slash not followed by a '*' (which would be a comment)
       )),

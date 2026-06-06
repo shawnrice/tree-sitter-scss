@@ -572,7 +572,7 @@ a {
       (declaration
         (property_name)
         (interpolation
-          (plain_value))))))
+          (variable))))))
 
 ==================================================
 Interpolation mixed with other tokens in values
@@ -595,7 +595,7 @@ a {
         (interpolation
           (variable))
         (plain_value)
-        (plain_value))
+        (variable))
       (declaration
         (property_name)
         (interpolation
