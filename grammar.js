@@ -99,8 +99,8 @@ module.exports = grammar(CSS, {
           $._value,
           repeat(seq(optional(','), $._value)),
           // `!important` (from CSS) plus the SCSS-only `!default` / `!global`
-          // flags, e.g. `$x: 1 !default;` or `$x: 1 !global;`.
-          optional(choice($.important, $.default, $.global)),
+          // flags. Multiple may combine, e.g. `$x: 1 !default !global;`.
+          repeat(choice($.important, $.default, $.global)),
           ';',
         ),
         // Nested properties, e.g. `font: { weight: bold; size: 1px; }`.
