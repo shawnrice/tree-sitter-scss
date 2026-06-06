@@ -24,7 +24,7 @@
   "dependencies": {
     "node-addon-api": "^8.0.0",
     "node-gyp-build": "^4.8.0",
-    "tree-sitter-css": "^0.20.0"
+    "tree-sitter-css-orchard": "git+https://codeberg.org/grammar-orchard/tree-sitter-css-orchard.git"
   },
   "devDependencies": {
     "eslint": "^8.57.0",

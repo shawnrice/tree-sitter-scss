@@ -15,23 +15,28 @@ Import statements
     (call_expression
       (function_name)
       (arguments
-        (string_value)))
+        (string_value
+          (string_content))))
     (keyword_query))
   (import_statement
     (call_expression
       (function_name)
       (arguments
-        (string_value)))
+        (string_value
+          (string_content))))
     (keyword_query))
   (import_statement
-    (string_value))
+    (string_value
+      (string_content)))
   (import_statement
     (call_expression
       (function_name)
       (arguments
-        (string_value))))
+        (string_value
+          (string_content)))))
   (import_statement
-    (string_value)
+    (string_value
+      (string_content))
     (keyword_query)))
 
 ==============================
@@ -58,7 +63,8 @@ Namespace statements
       (arguments
         (plain_value))))
   (namespace_statement
-    (string_value))
+    (string_value
+      (string_content)))
   (namespace_statement
     (call_expression
       (function_name)
@@ -79,7 +85,8 @@ Namespace statements
         (plain_value))))
   (namespace_statement
     (namespace_name)
-    (string_value)))
+    (string_value
+      (string_content))))
 
 ==============================
 Keyframes statements
@@ -235,7 +242,8 @@ Charset statements
 
 (stylesheet
   (charset_statement
-    (string_value)))
+    (string_value
+      (string_content))))
 
 ==============================
 Other at-statements
@@ -254,25 +262,30 @@ Other at-statements
     (block
       (declaration
         (property_name)
-        (string_value))
+        (string_value
+          (string_content)))
       (declaration
         (property_name)
         (call_expression
           (function_name)
           (arguments
-            (string_value)))
+            (string_value
+              (string_content))))
         (call_expression
           (function_name)
           (arguments
-            (string_value)))
+            (string_value
+              (string_content))))
         (call_expression
           (function_name)
           (arguments
-            (string_value)))
+            (string_value
+              (string_content))))
         (call_expression
           (function_name)
           (arguments
-            (string_value)))))))
+            (string_value
+              (string_content))))))))
 
 ==============================
 Single-line comments
@@ -314,7 +327,8 @@ Use statements
 
 (stylesheet
   (use_statement
-    (string_value))
+    (string_value
+      (string_content)))
   (rule_set
     (selectors
       (class_selector
@@ -337,7 +351,8 @@ Forward statements
 
 (stylesheet
   (forward_statement
-    (string_value)))
+    (string_value
+      (string_content))))
 
 ==============================
 Include statements
@@ -432,7 +447,8 @@ article[role="main"] {
       (attribute_selector
         (tag_name)
         (attribute_name)
-        (string_value)))
+        (string_value
+          (string_content))))
     (block
       (declaration
         (property_name)
@@ -771,11 +787,14 @@ Logging statements
     name: (identifier)
     (block
       (debug_statement
-        (string_value))
+        (string_value
+          (string_content)))
       (warn_statement
-        (string_value))
+        (string_value
+          (string_content)))
       (error_statement
-        (string_value)))))
+        (string_value
+          (string_content))))))
 
 ==================================
 Use with namespace alias
@@ -787,7 +806,8 @@ Use with namespace alias
 
 (stylesheet
   (use_statement
-    (string_value)
+    (string_value
+      (string_content))
     (identifier)))
 
 ==================================
@@ -800,7 +820,8 @@ Use with configuration
 
 (stylesheet
   (use_statement
-    (string_value)
+    (string_value
+      (string_content))
     (configuration
       (argument
         name: (variable)
@@ -820,7 +841,8 @@ Forward with show
 
 (stylesheet
   (forward_statement
-    (string_value)
+    (string_value
+      (string_content))
     (identifier)
     (variable)))
 

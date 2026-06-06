@@ -7,7 +7,7 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const CSS = require('tree-sitter-css/grammar');
+const CSS = require('tree-sitter-css-orchard/grammar');
 
 module.exports = grammar(CSS, {
   name: 'scss',
@@ -20,6 +20,9 @@ module.exports = grammar(CSS, {
     // `(ident: value)` is ambiguous between an SCSS map entry and a CSS
     // feature query (e.g. `@media (min-width: 1px)`); GLR + context resolves it.
     [$.feature_query, $._map_entry],
+    // Our nested-property declaration form (`ident: { ... }`) overlaps with the
+    // base grammar's `_property_name`; GLR + context disambiguates.
+    [$._property_name, $.declaration],
   ]),
 
   rules: {
