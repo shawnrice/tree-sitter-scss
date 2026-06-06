@@ -144,11 +144,27 @@ module.exports = grammar(CSS, {
 
     global: _ => '!global',
 
+    // Allow a trailing comma in a selector list (`.a, .b, { ... }`), which
+    // Dart Sass accepts but the base grammar does not.
+    selectors: $ => seq(sep1(',', $._selector), optional(',')),
+
     // Media queries
 
     _query: ($, original) => choice(
       original,
       prec(-1, $.interpolation),
+      $.range_query,
+    ),
+
+    // Media Queries Level 4 range syntax, e.g. `(width >= 600px)` or
+    // `(200px <= width <= 600px)`. (Not yet in the base CSS grammar.)
+    range_query: $ => seq(
+      '(',
+      $._value,
+      choice('<', '>', '<=', '>='),
+      $._value,
+      optional(seq(choice('<', '>', '<=', '>='), $._value)),
+      ')',
     ),
 
     // Property Values
