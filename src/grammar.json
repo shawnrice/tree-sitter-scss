@@ -59,6 +59,10 @@
           ]
         },
         {
+          "type": "STRING",
+          "value": ";"
+        },
+        {
           "type": "SYMBOL",
           "name": "postcss_statement"
         },
@@ -723,6 +727,10 @@
               "name": "at_rule"
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": ";"
         },
         {
           "type": "SYMBOL",

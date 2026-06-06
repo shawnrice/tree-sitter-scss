@@ -93,9 +93,9 @@ bool tree_sitter_scss_external_scanner_scan(void *payload, TSLexer *lexer, const
                 return false;
             }
             // We need a { to be a pseudo class selector, a ; indicates a property.
-            // Interpolations (`#{...}`) contain braces too, so skip over them to
-            // avoid mistaking the interpolation's `{` for a selector block, e.g.
-            // `color: #{$x};` is a declaration, not a pseudo class selector.
+            // Interpolations (`#{...}`) and strings (`"{"`) can contain braces
+            // too, so skip over them to avoid mistaking their `{` for a selector
+            // block, e.g. `color: #{$x};` and `content: "{";` are declarations.
             while (lexer->lookahead != ';' && lexer->lookahead != '}' && !lexer->eof(lexer)) {
                 if (lexer->lookahead == '#') {
                     advance(lexer);
@@ -111,6 +111,18 @@ bool tree_sitter_scss_external_scanner_scan(void *payload, TSLexer *lexer, const
                             advance(lexer);
                         }
                     }
+                    continue;
+                }
+                if (lexer->lookahead == '"' || lexer->lookahead == '\'') {
+                    int32_t quote = lexer->lookahead;
+                    advance(lexer);
+                    while (lexer->lookahead != quote && !lexer->eof(lexer)) {
+                        if (lexer->lookahead == '\\') {
+                            advance(lexer);
+                        }
+                        advance(lexer);
+                    }
+                    advance(lexer);
                     continue;
                 }
                 advance(lexer);

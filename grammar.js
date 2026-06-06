@@ -37,6 +37,7 @@ module.exports = grammar(CSS, {
   rules: {
     _top_level_item: ($, original) => choice(
       original,
+      ';',
       $.postcss_statement,
       $.use_statement,
       $.forward_statement,
@@ -57,6 +58,8 @@ module.exports = grammar(CSS, {
 
     _block_item: ($, original) => choice(
       original,
+      // A stray `;` (empty statement), e.g. after a `}`.
+      ';',
       $.mixin_statement,
       $.include_statement,
       $.function_statement,
