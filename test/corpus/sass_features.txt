@@ -1,0 +1,206 @@
+; Modern Sass / CSS syntax, tracked against
+; https://sass-lang.com/documentation/breaking-changes/
+; A living checklist: when a new Sass release adds *syntax* (not just
+; evaluation semantics), add a case here.
+
+====================================
+First-class calc with a CSS variable
+====================================
+
+.a {
+  width: calc(var(--x) + 1px);
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (binary_expression
+              (call_expression
+                (function_name)
+                (arguments
+                  (plain_value)))
+              (integer_value
+                (unit)))))))))
+
+===================================
+First-class calc with interpolation
+===================================
+
+.a {
+  width: calc(100% - #{$gap});
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (binary_expression
+              (integer_value
+                (unit))
+              (interpolation
+                (variable)))))))))
+
+==================================
+Nested math functions in calc
+==================================
+
+.a {
+  width: calc(min(10px, 2vw) + 1px);
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (binary_expression
+              (call_expression
+                (function_name)
+                (arguments
+                  (integer_value
+                    (unit))
+                  (integer_value
+                    (unit))))
+              (integer_value
+                (unit)))))))))
+
+==================================
+Division via math.div
+==================================
+
+.a {
+  width: math.div($a, $b);
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (call_expression
+          (function_name)
+          (arguments
+            (variable)
+            (variable)))))))
+
+==================================
+Slash as a list separator
+==================================
+
+.a {
+  grid-area: 1 / 2;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (binary_expression
+          (integer_value)
+          (integer_value))))))
+
+==================================
+Media query logic operators
+==================================
+
+@media (min-width: 1px) and (not (hover)) {
+  .a {
+    top: 0;
+  }
+}
+
+---
+
+(stylesheet
+  (media_statement
+    (binary_query
+      (feature_query
+        (feature_name)
+        (integer_value
+          (unit)))
+      (parenthesized_query
+        (unary_query
+          (parenthesized_query
+            (keyword_query)))))
+    (block
+      (rule_set
+        (selectors
+          (class_selector
+            (class_name)))
+        (block
+          (declaration
+            (property_name)
+            (integer_value)))))))
+
+===================================
+Mixed declarations and nested rules
+===================================
+
+.a {
+  color: red;
+  .b {
+    top: 0;
+  }
+  margin: 0;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (plain_value))
+      (rule_set
+        (selectors
+          (class_selector
+            (class_name)))
+        (block
+          (declaration
+            (property_name)
+            (integer_value))))
+      (declaration
+        (property_name)
+        (integer_value)))))
