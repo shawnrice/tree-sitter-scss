@@ -177,7 +177,18 @@
   {
     "type": "arguments",
     "named": true,
-    "fields": {},
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -3327,7 +3338,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "parameter",
@@ -5036,6 +5047,10 @@
   },
   {
     "type": "not",
+    "named": false
+  },
+  {
+    "type": "of",
     "named": false
   },
   {

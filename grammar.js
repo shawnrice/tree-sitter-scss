@@ -29,6 +29,9 @@ module.exports = grammar(CSS, {
     // (preferred via `binary_expression`'s precedence) rather than a new
     // `unary_expression` list element. At expression start only unary applies.
     [$._value, $.unary_expression],
+    // `:nth-child(...)` arguments may match either the strict `An+B` notation or
+    // the permissive generic value list; GLR explores both.
+    [$.pseudo_class_nth_child_arguments, $._value],
   ]),
 
   rules: {
@@ -83,12 +86,37 @@ module.exports = grammar(CSS, {
       alias(choice($.identifier, $._concatenated_identifier), $.class_name),
     )),
 
-    pseudo_class_selector: $ => seq(
+    // Keep the base grammar's selector-accepting pseudo-classes (`:not(...)`,
+    // `:has`, `:is`, ...) so they can take a nested selector, but route every
+    // other pseudo-class (including `:nth-child`) through the permissive generic
+    // arguments so SCSS extras work: an interpolated class name (`:#{$state}`),
+    // interpolation in `nth` (`:nth-child(#{$i})`), and `An+B` with a minus
+    // (`:nth-child(4n - 3)`), none of which the base grammar's strict `nth` rule
+    // accepts.
+    pseudo_class_selector: $ => prec.right(seq(
       optional($._selector),
       alias($._pseudo_class_selector_colon, ':'),
-      alias(choice($.identifier, $._concatenated_identifier), $.class_name),
-      optional(alias($.pseudo_class_arguments, $.arguments)),
-    ),
+      choice(
+        seq(
+          alias(choice('has', 'not', 'is', 'where', 'host', 'host-context'), $.class_name),
+          alias($.pseudo_class_with_selector_arguments, $.arguments),
+        ),
+        // `nth-*` accepts either the base grammar's strict `An+B` notation (which
+        // covers a leading-minus coefficient like `-n + 2`) or the permissive
+        // generic arguments (which cover `4n - 3` and interpolation `#{$i}`).
+        seq(
+          alias(choice('nth-child', 'nth-last-child', 'nth-of-type', 'nth-last-of-type'), $.class_name),
+          choice(
+            alias($.pseudo_class_nth_child_arguments, $.arguments),
+            alias($.pseudo_class_arguments, $.arguments),
+          ),
+        ),
+        seq(
+          alias(choice($.identifier, $._concatenated_identifier), $.class_name),
+          optional(alias($.pseudo_class_arguments, $.arguments)),
+        ),
+      ),
+    )),
 
     // Declarations
 
@@ -197,6 +225,8 @@ module.exports = grammar(CSS, {
 
     include_statement: $ => seq(
       '@include',
+      // The mixin name may be namespaced by a module, e.g. `@include mixins.foo`.
+      optional(seq($.identifier, '.')),
       $.identifier,
       optional(alias($._include_arguments, $.arguments)),
       // `using (...)` binds the parameters of the mixin's `@content` block.
@@ -224,7 +254,8 @@ module.exports = grammar(CSS, {
       $.block,
     ),
 
-    parameters: $ => seq('(', sep1(',', $.parameter), ')'),
+    // The list may be empty, e.g. `@mixin m()` / `@function f()`.
+    parameters: $ => seq('(', optional(sep1(',', $.parameter)), ')'),
 
     parameter: $ => seq(
       $.variable,
@@ -299,7 +330,23 @@ module.exports = grammar(CSS, {
 
     call_expression: $ => seq(
       alias(choice($.identifier, $.plain_value), $.function_name),
-      $.arguments,
+      alias($._call_arguments, $.arguments),
+    ),
+
+    // Function-call arguments. Mirrors the base grammar's `arguments` shape for
+    // positional values, but (unlike CSS) each may be named (`$color: grey`) or
+    // spread (`$list...`), e.g. `rgba($color: grey, $alpha: 10%)`.
+    _call_arguments: $ => seq(
+      token.immediate('('),
+      optional(seq(
+        sep1(choice(',', ';'), seq(
+          optional(seq(field('name', $.variable), ':')),
+          repeat1($._value),
+          optional('...'),
+        )),
+        optional(','),
+      )),
+      ')',
     ),
 
     binary_expression: $ => prec.left(2, seq(
@@ -379,6 +426,10 @@ module.exports = grammar(CSS, {
     // `-my-mod.$gap`. The namespace is a full CSS identifier (may start with a
     // dash and contain dashes), matching how Dart Sass parses `-ns.$x` as access
     // on the `-ns` namespace rather than a unary minus.
+    // Override CSS's `An+B` notation to also allow a minus in the constant term
+    // (`4n - 3`), which the base grammar's `\+`-only regex rejects.
+    _nth_functional_notation: _ => /[+-]?(\d)*n\s*([+-]\s*\d+)?/,
+
     // Override CSS's `unit` to give it higher token precedence than the plain
     // `%` modulo operator, so a `%` directly after a number lexes as the percent
     // unit (`50%`) while a `%` elsewhere is modulo.
