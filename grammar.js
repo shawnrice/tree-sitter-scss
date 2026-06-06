@@ -7,7 +7,7 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const CSS = require('tree-sitter-css-orchard/grammar');
+const CSS = require('./vendor/tree-sitter-css-orchard/grammar.js');
 
 module.exports = grammar(CSS, {
   name: 'scss',
