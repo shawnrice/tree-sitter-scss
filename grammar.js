@@ -261,7 +261,7 @@ module.exports = grammar(CSS, {
       $.block,
     ),
 
-    include_statement: $ => seq(
+    include_statement: $ => prec.right(seq(
       '@include',
       // The mixin name may be namespaced by a module, e.g. `@include mixins.foo`.
       optional(seq($.identifier, '.')),
@@ -269,8 +269,9 @@ module.exports = grammar(CSS, {
       optional(alias($._include_arguments, $.arguments)),
       // `using (...)` binds the parameters of the mixin's `@content` block.
       optional(seq('using', $.parameters)),
-      choice($.block, ';'),
-    ),
+      // The trailing `;` may be omitted for the last statement in a block.
+      optional(choice($.block, ';')),
+    )),
 
     _include_arguments: $ => seq(
       token.immediate('('),
