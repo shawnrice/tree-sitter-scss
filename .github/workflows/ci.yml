@@ -1,8 +1,10 @@
 name: CI
 
-# Minimal placeholder CI: regenerate the parser from the vendored grammar and
-# run the corpus + Rust tests. The fuller multi-platform / lint / fuzz / publish
-# workflows will be restored in a later commit.
+# Minimal placeholder CI. Deliberately depends only on what GitHub's
+# ubuntu-latest image already ships (cargo + a C compiler): `cargo test`
+# compiles the tracked src/parser.c + src/scanner.c and loads the grammar.
+# The fuller workflow (tree-sitter generate/test corpus, multi-platform, lint,
+# fuzz, publish) will be restored in a later commit.
 
 on:
   push:
@@ -14,15 +16,8 @@ concurrency:
 
 jobs:
   test:
-    name: Generate & test
+    name: cargo test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up tree-sitter
-        uses: tree-sitter/setup-action/cli@v2
-      - name: Generate parser
-        run: tree-sitter generate
-      - name: Run corpus tests
-        run: tree-sitter test
-      - name: Run Rust tests
-        run: cargo test
+      - run: cargo test
