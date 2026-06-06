@@ -1,10 +1,13 @@
 {
   "name": "tree-sitter-scss",
   "version": "1.0.0",
-  "description": "SCSS grammar for tree-sitter",
-  "repository": "github:tree-sitter-grammars/tree-sitter-scss",
+  "description": "SCSS grammar for tree-sitter (fork, rebased on tree-sitter-css-orchard)",
+  "repository": "github:shawnrice/tree-sitter-scss",
   "license": "MIT",
   "author": "Amaan Qureshi <amaanq12@gmail.com>",
+  "contributors": [
+    "Shawn Rice <rice@shawnrice.org>"
+  ],
   "main": "bindings/node",
   "types": "bindings/node",
   "keywords": [

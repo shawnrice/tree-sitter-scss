@@ -1,12 +1,15 @@
 [package]
 name = "tree-sitter-scss"
-description = "SCSS grammar for tree-sitter"
+description = "SCSS grammar for tree-sitter (fork, rebased on tree-sitter-css-orchard)"
 version = "1.0.0"
-authors = ["Amaan Qureshi <amaanq12@gmail.com>"]
+authors = [
+    "Amaan Qureshi <amaanq12@gmail.com>",
+    "Shawn Rice <rice@shawnrice.org>",
+]
 license = "MIT"
 keywords = ["incremental", "parsing", "tree-sitter", "scss"]
 categories = ["parsing", "text-editors"]
-repository = "https://github.com/tree-sitter-grammars/tree-sitter-scss"
+repository = "https://github.com/shawnrice/tree-sitter-scss"
 edition = "2021"
 autoexamples = false
 

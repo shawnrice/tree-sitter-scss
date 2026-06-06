@@ -18,15 +18,19 @@
   "metadata": {
     "version": "1.0.0",
     "license": "MIT",
-    "description": "SCSS grammar for tree-sitter",
+    "description": "SCSS grammar for tree-sitter (fork, rebased on tree-sitter-css-orchard)",
     "authors": [
       {
         "name": "Amaan Qureshi",
         "email": "amaanq12@gmail.com"
+      },
+      {
+        "name": "Shawn Rice",
+        "email": "rice@shawnrice.org"
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-scss"
+      "repository": "https://github.com/shawnrice/tree-sitter-scss"
     }
   },
   "bindings": {
