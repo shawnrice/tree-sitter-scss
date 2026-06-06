@@ -2477,6 +2477,10 @@
                 "value": "/"
               },
               {
+                "type": "SYMBOL",
+                "name": "_modulo"
+              },
+              {
                 "type": "STRING",
                 "value": "=="
               },
@@ -4134,6 +4138,10 @@
     {
       "type": "SYMBOL",
       "name": "_unary_minus"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_modulo"
     }
   ],
   "inline": [

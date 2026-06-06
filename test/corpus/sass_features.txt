@@ -296,3 +296,25 @@ Logical operators
         (property_name)
         (integer_value
           (unit))))))
+
+==================================
+Modulo operator
+==================================
+
+.a {
+  width: $a % $b;
+}
+
+---
+
+(stylesheet
+  (rule_set
+    (selectors
+      (class_selector
+        (class_name)))
+    (block
+      (declaration
+        (property_name)
+        (binary_expression
+          (variable)
+          (variable))))))

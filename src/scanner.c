@@ -8,6 +8,7 @@ enum TokenType {
     ERROR_RECOVERY,
     CONCAT,
     UNARY_MINUS,
+    MODULO,
 };
 
 static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
@@ -122,26 +123,37 @@ bool tree_sitter_scss_external_scanner_scan(void *payload, TSLexer *lexer, const
         }
     }
 
-    // Unary minus: a `-` is a unary operator only when it is immediately
-    // followed (no whitespace) by a variable (`$`) or a parenthesized value
-    // (`(`). This mirrors Dart Sass's rule that distinguishes `-$x` (negation)
-    // from `$a - $b` (subtraction, which has whitespace after the `-`), while
-    // leaving `-10px` (a signed number), `-webkit-x` and `-fn()` (plain values)
-    // to be lexed normally. Checked last so the pseudo-class and descendant
-    // tokens above keep priority when they are valid in the same state. The
-    // scanner may be invoked at leading whitespace, so skip it first; the
-    // emitted token spans just the `-`.
-    if (valid_symbols[UNARY_MINUS]) {
+    // Value-position operators distinguished by surrounding whitespace, mirroring
+    // Dart Sass. Checked last so the pseudo-class and descendant tokens above keep
+    // priority when valid in the same state. The scanner may be invoked at the
+    // leading whitespace, so skip it (remembering whether any was present).
+    if (valid_symbols[UNARY_MINUS] || valid_symbols[MODULO]) {
+        bool had_space = false;
         while (iswspace(lexer->lookahead)) {
             skip(lexer);
+            had_space = true;
         }
-        if (lexer->lookahead == '-') {
+        // Unary minus: a `-` immediately followed (no space) by a variable (`$`)
+        // or a parenthesized value (`(`), so `-$x` / `-(…)` are negation while
+        // `$a - $b` stays subtraction and `-10px` / `-webkit-x` / `-fn()` are
+        // lexed normally. The emitted token spans just the `-`.
+        if (valid_symbols[UNARY_MINUS] && lexer->lookahead == '-') {
             advance(lexer);
             if (lexer->lookahead == '$' || lexer->lookahead == '(') {
                 lexer->mark_end(lexer);
                 lexer->result_symbol = UNARY_MINUS;
                 return true;
             }
+            return false;
+        }
+        // Modulo: a `%` is the operator only when preceded by whitespace
+        // (`$a % $b`); a `%` that immediately follows a number is the percentage
+        // unit (`50%`), which is lexed normally.
+        if (valid_symbols[MODULO] && had_space && lexer->lookahead == '%') {
+            advance(lexer);
+            lexer->mark_end(lexer);
+            lexer->result_symbol = MODULO;
+            return true;
         }
         return false;
     }

@@ -15,6 +15,7 @@ module.exports = grammar(CSS, {
   externals: ($, original) => original.concat([
     $._concat,
     $._unary_minus,
+    $._modulo,
   ]),
 
   conflicts: ($, original) => original.concat([
@@ -299,7 +300,9 @@ module.exports = grammar(CSS, {
 
     binary_expression: $ => prec.left(seq(
       $._value,
-      choice('+', '-', '*', '/', '==', '<', '>', '!=', '<=', '>=', 'and', 'or'),
+      // `_modulo` is the external `%` operator token (the scanner only produces
+      // it when the `%` is whitespace-separated, so the `50%` unit is unaffected).
+      choice('+', '-', '*', '/', $._modulo, '==', '<', '>', '!=', '<=', '>=', 'and', 'or'),
       $._value,
     )),
 
