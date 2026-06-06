@@ -390,7 +390,9 @@ module.exports = grammar(CSS, {
 
     list_value: $ => seq(
       '(',
-      sep2(',', $._value),
+      // Each comma-separated element may itself be a space-separated list, e.g.
+      // `("Quicksand", sans-serif 2.25rem 700 1.2)`.
+      sep2(',', repeat1($._value)),
       optional(','),
       ')',
     ),
@@ -417,7 +419,8 @@ module.exports = grammar(CSS, {
         $.interpolation,
       )),
       ':',
-      field('value', $._value),
+      // A map value may be a space-separated list, e.g. `shadow: 0 1px 2px red`.
+      field('value', repeat1($._value)),
     ),
 
     interpolation: $ => seq('#{', $._value, '}'),

@@ -4234,8 +4234,11 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "_value"
+              "type": "REPEAT1",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_value"
+              }
             },
             {
               "type": "REPEAT1",
@@ -4247,8 +4250,11 @@
                     "value": ","
                   },
                   {
-                    "type": "SYMBOL",
-                    "name": "_value"
+                    "type": "REPEAT1",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_value"
+                    }
                   }
                 ]
               }
@@ -4386,8 +4392,11 @@
           "type": "FIELD",
           "name": "value",
           "content": {
-            "type": "SYMBOL",
-            "name": "_value"
+            "type": "REPEAT1",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_value"
+            }
           }
         }
       ]
